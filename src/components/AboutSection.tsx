@@ -2,30 +2,48 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import constructionWork from "@/assets/construction-work.jpg";
+import pic1 from "@/assets/pic1.jpg"
+import pic2 from "@/assets/pic2.jpg"
+import pic3 from "@/assets/pic3.jpg"
+import pic4 from "@/assets/pic4.jpg"
+import pic5 from "@/assets/gerold-hinzen-WoZs8gGyQBY-unsplash.jpg"
+import pic6 from "@/assets/jeriden-villegas-VLPUm5wP5Z0-unsplash.jpg"
 
 const AboutSection = () => {
   const aboutBanners = [
     {
       title: "Foundation & Concrete",
-      image: constructionWork,
+      image: pic1,
       description:
         "Professional foundation laying and concrete work for lasting structures.",
     },
     {
       title: "Water-proofing",
-      image: constructionWork,
+      image: pic2,
       description:
         "Complete waterproofing solutions to protect your property.",
     },
     {
       title: "Wall Cladding",
-      image: constructionWork,
+      image: pic3,
       description:
         "Modern wall cladding systems for aesthetic and protective finishes.",
     },
     {
       title: "Tiling",
-      image: constructionWork,
+      image: pic4,
+      description:
+        "Expert tiling services for floors, walls, and outdoor spaces.",
+    },
+      {
+      title: "Tiling",
+      image: pic5,
+      description:
+        "Expert tiling services for floors, walls, and outdoor spaces.",
+    },
+      {
+      title: "Tiling",
+      image: pic6,
       description:
         "Expert tiling services for floors, walls, and outdoor spaces.",
     },
