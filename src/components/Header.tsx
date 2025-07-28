@@ -15,22 +15,20 @@ const Header = () => {
   };
 
   return (
-    <header className="w-full bg-gradient-to-r from-brand-blue to-brand-green text-white">
-      <div className="container mx-auto px-4 py-6">
+    <header className="sticky top-0 w-full z-50 bg-gradient-to-r from-brand-blue to-brand-green text-white">
+      <div className="container mx-auto px-4 py-2">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-4">
-            <h1 className="text-2xl md:text-3xl font-bold">
-              Umbono Eco-Developments
-            </h1>
-          </div>
-          
+          {/* Logo on the left */}
           <div className="flex items-center space-x-4">
             <img 
               src={umbonoLogo} 
               alt="Umbono Eco-Developments Logo" 
               className="w-16 h-16 bg-white rounded-lg p-2"
             />
-            
+          </div>
+
+          {/* Navigation & Menu Button */}
+          <div className="flex items-center space-x-4">
             {/* Desktop Menu */}
             <nav className="hidden md:flex space-x-6">
               <Button
