@@ -69,8 +69,8 @@ const Quote = () => {
     const validationErrors = validateForm();
     if (validationErrors.length > 0) {
       toast({
-        title: "Form validation error",
-        description: validationErrors.join('\n'),
+        title: "Form Incomplete",
+        description: "Please fill in all required fields.",
         variant: "destructive",
       });
       return;
