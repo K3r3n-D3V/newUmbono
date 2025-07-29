@@ -126,7 +126,7 @@ const Quote = () => {
             <div className="flex gap-4 items-center">
               <button
                 onClick={() => window.history.back()}
-                className="bg-blue-600 text-white px-6 py-2 rounded-full font-semibold hover:shadow-lg transition-all duration-200 flex items-center gap-2"
+                className="px-6 py-2 rounded-full font-semibold hover:shadow-lg transition-all duration-200 flex items-center gap-2"
               >
                 <span>←</span>
                 Go Back
