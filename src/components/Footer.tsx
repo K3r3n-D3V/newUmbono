@@ -4,7 +4,7 @@ const Footer = () => {
       <div className="container mx-auto px-4">
         <div className="text-center">
           <p className="text-lg">
-            © 2025 Umbono Eco-Developments. All rights reserved.
+             © {new Date().getFullYear()} Umbono Eco-Developments. All rights reserved.
           </p>
         </div>
       </div>
