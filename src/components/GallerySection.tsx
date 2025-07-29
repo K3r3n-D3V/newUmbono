@@ -46,7 +46,7 @@ const GallerySection = () => {
             {galleryImages.map((item, index) => (
               <div
                 key={index}
-                className="mx-6 w-64 flex-shrink-0 text-center"
+                className="mx-6 w-64 flex-shrink-0 text-left"
               >
                 <img
                   src={item.src}
