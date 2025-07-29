@@ -12,14 +12,24 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">404</h1>
-        <p className="text-xl text-gray-600 mb-4">Oops! Page not found</p>
-        <a href="/" className="text-blue-500 hover:text-blue-700 underline">
-          Return to Home
-        </a>
-      </div>
+    <div className="min-h-screen flex flex-col items-center justify-center bg-white px-4 text-center">
+      <div className="text-[6rem] mb-2">🤷‍♀️</div>
+      <h1 className="text-5xl font-extrabold text-gray-800 mb-2 tracking-tight">
+        Page Not Found
+      </h1>
+      <p className="text-lg text-gray-500 mb-6">
+        Oops! We couldn’t find{" "}
+        <code className="bg-gray-100 px-2 py-1 rounded text-sm text-gray-700">
+          {location.pathname}
+        </code>
+        . It might be under construction or just doesn't exist.
+      </p>
+      <a
+        href="/"
+        className="inline-block bg-gradient-to-r from-blue-600 to-green-500 text-white py-2 px-6 rounded-full shadow-lg hover:opacity-90 transition-all duration-200"
+      >
+        Back to Home
+      </a>
     </div>
   );
 };
