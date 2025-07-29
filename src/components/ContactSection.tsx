@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
+import emailjs from "@emailjs/browser";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -6,6 +7,10 @@ import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { Mail, Phone, MapPin, Loader2 } from "lucide-react";
+
+const SERVICE_ID = "service_113fdxb";
+const TEMPLATE_ID = "template_o0zeczg";
+const PUBLIC_KEY = "jm2xMBhwTlmrlcVTz";
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({
@@ -16,16 +21,17 @@ const ContactSection = () => {
   });
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
+  const formRef = useRef(null);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (!formData.name || !formData.email || !formData.message) {
@@ -39,51 +45,35 @@ const ContactSection = () => {
 
     setLoading(true);
 
-    try {
-      const response = await fetch("http://localhost:8080/send-email", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formData.name,
-          phone: formData.phone,
-          email: formData.email,
-          message: formData.message,
-        }),
+    emailjs
+      .send(SERVICE_ID, TEMPLATE_ID, formData, PUBLIC_KEY)
+      .then(
+        () => {
+          toast({
+            title: "Message Sent!",
+            description: "Thank you for contacting us. We'll get back to you shortly.",
+          });
+
+          setFormData({
+            name: "",
+            email: "",
+            phone: "",
+            message: "",
+          });
+        },
+        (error) => {
+          console.error("EmailJS error:", error);
+          toast({
+            title: "Error",
+            description: "Failed to send message. Please try again later.",
+            variant: "destructive",
+          });
+        }
+      )
+      .finally(() => {
+        setLoading(false);
       });
-
-      const data = await response.json();
-
-      if (data.success) {
-        toast({
-          title: "Message Sent!",
-          description: "Thank you for contacting us. We'll get back to you soon.",
-        });
-
-        setFormData({
-          name: "",
-          phone: "",
-          email: "",
-          message: "",
-        });
-      } else {
-        toast({
-          title: "Error",
-          description: data.error || "Failed to send message.",
-          variant: "destructive",
-        });
-      }
-    } catch (error) {
-      toast({
-        title: "Error",
-        description: "An unexpected error occurred. Please try again later.",
-        variant: "destructive",
-      });
-      console.error("Send email error:", error);
-    } finally {
-      setLoading(false);
-    }
   };
-
 
   return (
     <section id="contact" className="py-16 bg-brand-light">
@@ -93,7 +83,6 @@ const ContactSection = () => {
         </h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-          {/* Contact Information */}
           <div className="space-y-8">
             <div>
               <h3 className="text-2xl font-semibold text-gray-800 mb-6">
@@ -138,13 +127,12 @@ const ContactSection = () => {
             </div>
           </div>
 
-          {/* Contact Form */}
           <Card className="p-8">
             <h3 className="text-xl font-semibold text-gray-800 mb-6">
               Send us a message
             </h3>
 
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <Label htmlFor="name">Name *</Label>
@@ -167,7 +155,6 @@ const ContactSection = () => {
                     value={formData.phone}
                     onChange={handleInputChange}
                     className="mt-1"
-                    required
                   />
                 </div>
               </div>
@@ -198,7 +185,6 @@ const ContactSection = () => {
                   placeholder="Tell us about your project..."
                 />
               </div>
-
 
               <Button
                 type="submit"
