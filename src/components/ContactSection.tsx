@@ -25,64 +25,64 @@ const ContactSection = () => {
     }));
   };
 
-const handleSubmit = async (e: React.FormEvent) => {
-  e.preventDefault();
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
 
-  if (!formData.name || !formData.email || !formData.message) {
-    toast({
-      title: "Error",
-      description: "Please fill in all required fields.",
-      variant: "destructive",
-    });
-    return;
-  }
-
-  setLoading(true);
-
-  try {
-    const response = await fetch("http://localhost:5000/send-email", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: formData.name,
-        phone: formData.phone,
-        email: formData.email,
-        message: formData.message,
-      }),
-    });
-
-    const data = await response.json();
-
-    if (data.success) {
-      toast({
-        title: "Message Sent!",
-        description: "Thank you for contacting us. We'll get back to you soon.",
-      });
-
-      setFormData({
-        name: "",
-        phone: "",
-        email: "",
-        message: "",
-      });
-    } else {
+    if (!formData.name || !formData.email || !formData.message) {
       toast({
         title: "Error",
-        description: data.error || "Failed to send message.",
+        description: "Please fill in all required fields.",
         variant: "destructive",
       });
+      return;
     }
-  } catch (error) {
-    toast({
-      title: "Error",
-      description: "An unexpected error occurred. Please try again later.",
-      variant: "destructive",
-    });
-    console.error("Send email error:", error);
-  } finally {
-    setLoading(false);
-  }
-};
+
+    setLoading(true);
+
+    try {
+      const response = await fetch("http://localhost:5000/send-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.name,
+          phone: formData.phone,
+          email: formData.email,
+          message: formData.message,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        toast({
+          title: "Message Sent!",
+          description: "Thank you for contacting us. We'll get back to you soon.",
+        });
+
+        setFormData({
+          name: "",
+          phone: "",
+          email: "",
+          message: "",
+        });
+      } else {
+        toast({
+          title: "Error",
+          description: data.error || "Failed to send message.",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "An unexpected error occurred. Please try again later.",
+        variant: "destructive",
+      });
+      console.error("Send email error:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
 
   return (
@@ -91,7 +91,7 @@ const handleSubmit = async (e: React.FormEvent) => {
         <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-12 text-center">
           Contact Us
         </h2>
-        
+
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
           {/* Contact Information */}
           <div className="space-y-8">
@@ -100,11 +100,11 @@ const handleSubmit = async (e: React.FormEvent) => {
                 Get In Touch
               </h3>
               <p className="text-gray-600 mb-8">
-                Ready to transform your space with sustainable, professional construction? 
+                Ready to transform your space with sustainable, professional construction?
                 Contact us today for a consultation.
               </p>
             </div>
-            
+
             <div className="space-y-6">
               <div className="flex items-center space-x-4">
                 <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
@@ -115,7 +115,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                   <p className="text-gray-600">info@umbonoeco.co.za</p>
                 </div>
               </div>
-              
+
               <div className="flex items-center space-x-4">
                 <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
                   <Phone className="w-6 h-6 text-white" />
@@ -125,7 +125,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                   <p className="text-gray-600">+27 00 000 0000</p>
                 </div>
               </div>
-              
+
               <div className="flex items-center space-x-4">
                 <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
                   <MapPin className="w-6 h-6 text-white" />
@@ -143,7 +143,7 @@ const handleSubmit = async (e: React.FormEvent) => {
             <h3 className="text-xl font-semibold text-gray-800 mb-6">
               Send us a message
             </h3>
-            
+
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
@@ -157,7 +157,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                     className="mt-1"
                   />
                 </div>
-                
+
                 <div>
                   <Label htmlFor="phone">Phone</Label>
                   <Input
@@ -171,7 +171,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                   />
                 </div>
               </div>
-              
+
               <div>
                 <Label htmlFor="email">Email *</Label>
                 <Input
@@ -184,7 +184,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                   className="mt-1"
                 />
               </div>
-              
+
               <div>
                 <Label htmlFor="message">Message *</Label>
                 <Textarea
@@ -198,17 +198,17 @@ const handleSubmit = async (e: React.FormEvent) => {
                   placeholder="Tell us about your project..."
                 />
               </div>
-              
 
-<Button
-  type="submit"
-  className="w-full bg-primary hover:bg-primary/90 flex items-center justify-center gap-2"
-  size="lg"
-  disabled={loading}
->
-  {loading && <Loader2 className="animate-spin h-5 w-5" />}
-  {loading ? "Sending..." : "Send Message"}
-</Button>
+
+              <Button
+                type="submit"
+                className="w-full bg-primary hover:bg-primary/90 flex items-center justify-center gap-2"
+                size="lg"
+                disabled={loading}
+              >
+                {loading && <Loader2 className="animate-spin h-5 w-5" />}
+                {loading ? "Sending..." : "Send Message"}
+              </Button>
             </form>
           </Card>
         </div>
