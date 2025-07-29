@@ -5,7 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin, Loader2 } from "lucide-react";
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({
@@ -15,6 +15,7 @@ const ContactSection = () => {
     message: ""
   });
   const { toast } = useToast();
+  const [loading, setLoading] = useState(false);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -24,33 +25,65 @@ const ContactSection = () => {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    // Basic validation
-    if (!formData.name || !formData.email || !formData.message) {
+const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
+
+  if (!formData.name || !formData.email || !formData.message) {
+    toast({
+      title: "Error",
+      description: "Please fill in all required fields.",
+      variant: "destructive",
+    });
+    return;
+  }
+
+  setLoading(true);
+
+  try {
+    const response = await fetch("http://localhost:5000/send-email", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: formData.name,
+        phone: formData.phone,
+        email: formData.email,
+        message: formData.message,
+      }),
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+      toast({
+        title: "Message Sent!",
+        description: "Thank you for contacting us. We'll get back to you soon.",
+      });
+
+      setFormData({
+        name: "",
+        phone: "",
+        email: "",
+        message: "",
+      });
+    } else {
       toast({
         title: "Error",
-        description: "Please fill in all required fields.",
+        description: data.error || "Failed to send message.",
         variant: "destructive",
       });
-      return;
     }
-
-    // Simulate form submission
+  } catch (error) {
     toast({
-      title: "Message Sent!",
-      description: "Thank you for contacting us. We'll get back to you soon.",
+      title: "Error",
+      description: "An unexpected error occurred. Please try again later.",
+      variant: "destructive",
     });
+    console.error("Send email error:", error);
+  } finally {
+    setLoading(false);
+  }
+};
 
-    // Reset form
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      message: ""
-    });
-  };
 
   return (
     <section id="contact" className="py-16 bg-brand-light">
@@ -134,6 +167,7 @@ const ContactSection = () => {
                     value={formData.phone}
                     onChange={handleInputChange}
                     className="mt-1"
+                    required
                   />
                 </div>
               </div>
@@ -165,13 +199,16 @@ const ContactSection = () => {
                 />
               </div>
               
-              <Button
-                type="submit"
-                className="w-full bg-primary hover:bg-primary/90"
-                size="lg"
-              >
-                Send Message
-              </Button>
+
+<Button
+  type="submit"
+  className="w-full bg-primary hover:bg-primary/90 flex items-center justify-center gap-2"
+  size="lg"
+  disabled={loading}
+>
+  {loading && <Loader2 className="animate-spin h-5 w-5" />}
+  {loading ? "Sending..." : "Send Message"}
+</Button>
             </form>
           </Card>
         </div>
