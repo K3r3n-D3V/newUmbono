@@ -1,9 +1,10 @@
 import { ArrowLeft, Star, Quote, MapPin } from 'lucide-react';
 import { useState } from 'react';
+import { useNavigate } from "react-router-dom";
 
 const Testimonials = () => {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
-
+  const navigate = useNavigate();
   const testimonials = [
     {
       id: 1,
@@ -240,12 +241,12 @@ const Testimonials = () => {
             Experience the same quality and professionalism that our clients rave about.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="bg-white text-teal-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-200">
+            <button onClick={()=> navigate('/quote')} className="bg-white text-teal-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-200">
               Get Your Free Quote
             </button>
-            <button className="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-teal-600 transition-colors duration-200">
+            {/* <button className="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-teal-600 transition-colors duration-200">
               Contact Us Today
-            </button>
+            </button> */}
           </div>
         </div>
       </div>

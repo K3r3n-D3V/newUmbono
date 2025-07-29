@@ -1,8 +1,11 @@
 // import { useRouter } from 'next/router';
 import { ArrowLeft, Hammer, Leaf, Users, Award, Heart, Building, TreePine } from 'lucide-react';
+import { useNavigate } from "react-router-dom";
 
 const About = () => {
   const router = { back: () => window.history.back() };
+  const navigate = useNavigate();
+
 
   const handleGoBack = () => {
     router.back();
@@ -88,7 +91,7 @@ const About = () => {
       <div className="bg-white shadow-sm">
         <div className="max-w-6xl mx-auto px-6 py-4">
           <button
-            onClick={handleGoBack}
+            onClick={() => navigate("/")}
             className="inline-flex items-center gap-2 text-gray-600 hover:text-teal-600 transition-colors duration-200"
           >
             <ArrowLeft className="w-5 h-5" />

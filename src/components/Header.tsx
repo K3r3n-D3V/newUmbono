@@ -2,10 +2,13 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import umbonoLogo from "@/assets/umbono-logo.png";
+import { useNavigate } from "react-router-dom";
+
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-
+  
+  const navigate = useNavigate();
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
@@ -34,7 +37,7 @@ const Header = () => {
               <Button
                 variant="ghost"
                 className="text-white hover:bg-white/20"
-                onClick={() => scrollToSection("about")}
+                onClick={() => navigate("/about")}
               >
                 About
               </Button>
