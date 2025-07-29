@@ -77,7 +77,7 @@ const AboutSection = () => {
                 className="absolute inset-0 w-full h-full object-cover"
               />
               {/* Overlay */}
-              <div className="absolute inset-0 bg-black bg-opacity-80" />
+              <div className="absolute inset-0 bg-black bg-opacity-40" />
               {/* Text Content */}
               <div className="relative z-10 flex items-end h-full px-6 md:px-12 pb-10">
                 <div className="max-w-4xl text-white">
