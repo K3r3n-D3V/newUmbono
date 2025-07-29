@@ -8,8 +8,10 @@ import pic3 from "@/assets/pic3.jpg"
 import pic4 from "@/assets/pic4.jpg"
 import pic5 from "@/assets/gerold-hinzen-WoZs8gGyQBY-unsplash.jpg"
 import pic6 from "@/assets/jeriden-villegas-VLPUm5wP5Z0-unsplash.jpg"
+import { useNavigate } from "react-router-dom";
 
 const AboutSection = () => {
+  const navigate = useNavigate();
   const aboutBanners = [
     {
       title: "Foundation & Concrete",
@@ -85,7 +87,7 @@ const AboutSection = () => {
                   <p className="text-1x1 md:text-1xl leading-relaxed">
                     Umbono Eco-Developments is a premium construction and home improvement company committed to sustainability, community empowerment, and cutting-edge design. Our mission is to revolutionize traditional construction by fusing natural aesthetics with high-end, eco-conscious practices while empowering local youth through upskilling and development.
                   </p>
-                  <button className="bg-gradient-to-r from-brand-blue to-brand-green text-white py-3 px-8 rounded-md mt-6 hover:opacity-90 transition-opacity">
+                  <button onClick={() => navigate("/about")} className="bg-gradient-to-r from-brand-blue to-brand-green text-white py-3 px-8 rounded-md mt-6 hover:opacity-90 transition-opacity">
                     Learn more
                   </button>
                 </div>

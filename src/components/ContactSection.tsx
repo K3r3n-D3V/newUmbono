@@ -5,7 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin, Loader2 } from "lucide-react";
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({
@@ -15,6 +15,7 @@ const ContactSection = () => {
     message: ""
   });
   const { toast } = useToast();
+  const [loading, setLoading] = useState(false);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -24,10 +25,9 @@ const ContactSection = () => {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    // Basic validation
+
     if (!formData.name || !formData.email || !formData.message) {
       toast({
         title: "Error",
@@ -37,20 +37,53 @@ const ContactSection = () => {
       return;
     }
 
-    // Simulate form submission
-    toast({
-      title: "Message Sent!",
-      description: "Thank you for contacting us. We'll get back to you soon.",
-    });
+    setLoading(true);
 
-    // Reset form
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      message: ""
-    });
+    try {
+      const response = await fetch("http://localhost:5000/send-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.name,
+          phone: formData.phone,
+          email: formData.email,
+          message: formData.message,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        toast({
+          title: "Message Sent!",
+          description: "Thank you for contacting us. We'll get back to you soon.",
+        });
+
+        setFormData({
+          name: "",
+          phone: "",
+          email: "",
+          message: "",
+        });
+      } else {
+        toast({
+          title: "Error",
+          description: data.error || "Failed to send message.",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "An unexpected error occurred. Please try again later.",
+        variant: "destructive",
+      });
+      console.error("Send email error:", error);
+    } finally {
+      setLoading(false);
+    }
   };
+
 
   return (
     <section id="contact" className="py-16 bg-brand-light">
@@ -58,7 +91,7 @@ const ContactSection = () => {
         <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-12 text-center">
           Contact Us
         </h2>
-        
+
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
           {/* Contact Information */}
           <div className="space-y-8">
@@ -67,11 +100,11 @@ const ContactSection = () => {
                 Get In Touch
               </h3>
               <p className="text-gray-600 mb-8">
-                Ready to transform your space with sustainable, professional construction? 
+                Ready to transform your space with sustainable, professional construction?
                 Contact us today for a consultation.
               </p>
             </div>
-            
+
             <div className="space-y-6">
               <div className="flex items-center space-x-4">
                 <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
@@ -82,7 +115,7 @@ const ContactSection = () => {
                   <p className="text-gray-600">info@umbonoeco.co.za</p>
                 </div>
               </div>
-              
+
               <div className="flex items-center space-x-4">
                 <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
                   <Phone className="w-6 h-6 text-white" />
@@ -92,7 +125,7 @@ const ContactSection = () => {
                   <p className="text-gray-600">+27 00 000 0000</p>
                 </div>
               </div>
-              
+
               <div className="flex items-center space-x-4">
                 <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
                   <MapPin className="w-6 h-6 text-white" />
@@ -110,7 +143,7 @@ const ContactSection = () => {
             <h3 className="text-xl font-semibold text-gray-800 mb-6">
               Send us a message
             </h3>
-            
+
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
@@ -124,7 +157,7 @@ const ContactSection = () => {
                     className="mt-1"
                   />
                 </div>
-                
+
                 <div>
                   <Label htmlFor="phone">Phone</Label>
                   <Input
@@ -134,10 +167,11 @@ const ContactSection = () => {
                     value={formData.phone}
                     onChange={handleInputChange}
                     className="mt-1"
+                    required
                   />
                 </div>
               </div>
-              
+
               <div>
                 <Label htmlFor="email">Email *</Label>
                 <Input
@@ -150,7 +184,7 @@ const ContactSection = () => {
                   className="mt-1"
                 />
               </div>
-              
+
               <div>
                 <Label htmlFor="message">Message *</Label>
                 <Textarea
@@ -164,13 +198,16 @@ const ContactSection = () => {
                   placeholder="Tell us about your project..."
                 />
               </div>
-              
+
+
               <Button
                 type="submit"
-                className="w-full bg-primary hover:bg-primary/90"
+                className="w-full bg-primary hover:bg-primary/90 flex items-center justify-center gap-2"
                 size="lg"
+                disabled={loading}
               >
-                Send Message
+                {loading && <Loader2 className="animate-spin h-5 w-5" />}
+                {loading ? "Sending..." : "Send Message"}
               </Button>
             </form>
           </Card>
